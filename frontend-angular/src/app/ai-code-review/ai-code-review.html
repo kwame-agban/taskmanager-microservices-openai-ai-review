@@ -1,0 +1,31 @@
+<section *ngIf="isDev">
+  <h2>Revue de code avec l’IA</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="fileName"
+    placeholder="Nom du fichier : TaskController.java"
+  />
+
+  <select [(ngModel)]="language">
+    <option value="java">Java</option>
+    <option value="typescript">TypeScript</option>
+    <option value="html">HTML</option>
+    <option value="css">CSS</option>
+  </select>
+
+  <textarea
+    rows="14"
+    [(ngModel)]="code"
+    placeholder="Collez ici le code à analyser..."
+  ></textarea>
+
+  <button (click)="reviewCode()" [disabled]="loading || !code.trim()">
+    {{ loading ? 'Analyse en cours...' : 'Revoir le code avec l’IA' }}
+  </button>
+
+  <div *ngIf="review">
+    <h3>Résultat</h3>
+    <pre>{{ review }}</pre>
+  </div>
+</section>

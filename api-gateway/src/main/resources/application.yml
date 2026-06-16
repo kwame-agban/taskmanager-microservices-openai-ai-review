@@ -20,6 +20,13 @@ spring:
               predicates:
                 - Path=/api/tasks/**
             # =========================
+            # AI REVIEW SERVICE
+            # =========================
+            - id: ai-review-service
+              uri: ${AI_REVIEW_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/ai/review/**
+            # =========================
             # AI ASSISTANT SERVICE
             # =========================
             - id: ai-assistant-service

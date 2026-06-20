@@ -1,4 +1,4 @@
-<section>
+<section class="review-container">
   <h2>Revue de code avec l’IA</h2>
 
   <input
@@ -20,12 +20,23 @@
     placeholder="Collez ici le code à analyser..."
   ></textarea>
 
-  <button (click)="reviewCode()" [disabled]="loading || !code.trim()">
+  <button
+    type="button"
+    (click)="reviewCode()"
+    [disabled]="loading || !code.trim()"
+  >
     {{ loading ? 'Analyse en cours...' : 'Revoir le code avec l’IA' }}
   </button>
 
-  <div *ngIf="review">
-    <h3>Résultat</h3>
-    <pre>{{ review }}</pre>
+  <div *ngIf="loading" class="loading">
+    Analyse du code par l'IA...
+  </div>
+
+  <div *ngIf="review && !loading" class="result-container">
+    <h3>Résultat de l'analyse</h3>
+
+    <pre class="review-result">
+{{ review }}
+    </pre>
   </div>
 </section>

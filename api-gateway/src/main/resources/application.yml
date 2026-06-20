@@ -23,7 +23,7 @@ spring:
             # AI REVIEW SERVICE
             # =========================
             - id: ai-review-service
-              uri: ${AI_REVIEW_SERVICE_URL:http://localhost:8084}
+              uri: ${AI_REVIEW_SERVICE_URL:http://ai-review-service:8084}
               predicates:
                 - Path=/api/ai/review/**
             # =========================

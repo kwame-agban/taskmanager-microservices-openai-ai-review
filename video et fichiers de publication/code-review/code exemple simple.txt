@@ -1,0 +1,24 @@
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class User {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(User.class);
+
+    private String name;
+    private int age;
+    private int minAge = 18;
+
+    public void process() {
+
+        if (age >= minAge) {
+            LOGGER.info("User {} is adult", name);
+        } else {
+            LOGGER.info("User {} is minor", name);
+        }
+
+        if (name != null && !name.isEmpty()) {
+            LOGGER.info("Processing {}", name.toUpperCase());
+        }
+    }
+}
